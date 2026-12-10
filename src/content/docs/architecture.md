@@ -13,7 +13,7 @@ kaiyori.dev is a **static site**. Every page is built ahead of time into plain f
  Write          Build & check              Serve                    Visit
 ┌────────┐    ┌──────────────────┐    ┌──────────────────┐    ┌───────────────┐
 │ GitHub │───▶│ GitHub Actions   │    │ Cloudflare       │───▶│ Your browser  │
-│ (main) │    │ build · checks   │    │ Workers          │    │ kaiyori.dev│
+│ (main) │    │ build · checks   │    │ Workers          │    │ kaiyori.dev   │
 └───┬────┘    │ CodeQL scan      │    │ static files     │    └───────────────┘
     │         └──────────────────┘    │ + /api (read-only)│            ▲
     │                                 └──────────────────┘            │
