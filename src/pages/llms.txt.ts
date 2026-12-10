@@ -1,6 +1,6 @@
 // llms.txt: a plain-text map of the site for AI assistants and answer engines (llmstxt.org).
 import { getCollection } from "astro:content";
-import { site } from "../site";
+import { site, SITE_URL } from "../site";
 
 export async function GET() {
   const docs = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
@@ -13,17 +13,17 @@ export async function GET() {
     "",
     "## Main pages",
     "",
-    "- [Public API](https://kamllistos.com/openapi.json): read-only JSON API for site status and the changelog (GET /api/health, /api/changelog)",
-    "- [Changelog](https://kamllistos.com/changelog/): every change in plain English",
+    `- [Public API](${SITE_URL}/openapi.json): read-only JSON API for site status and the changelog (GET /api/health, /api/changelog)`,
+    `- [Changelog](${SITE_URL}/changelog/): every change in plain English`,
     "",
     "## Docs",
     "",
-    ...docs.map((d) => `- [${d.data.title}](https://kamllistos.com/docs/${d.id}/): ${d.data.description}`),
+    ...docs.map((d) => `- [${d.data.title}](${SITE_URL}/docs/${d.id}/): ${d.data.description}`),
     "",
     "## Optional",
     "",
-    "- [Legal & privacy](https://kamllistos.com/legal/)",
-    "- [Security & disclosure](https://kamllistos.com/security/)",
+    `- [Legal & privacy](${SITE_URL}/legal/)`,
+    `- [Security & disclosure](${SITE_URL}/security/)`,
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

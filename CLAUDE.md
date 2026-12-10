@@ -1,11 +1,11 @@
-# Kaiyori (kamllistos.com) — project notes
+# Kaiyori (kaiyori.dev) — project notes
 
 Kaiyori (pronounced kai-YO-ri) = kai, from kaizen (改善, continuous improvement) + yori (より, "more than"): keep making the product better, step by step. Text in `site.brand.meaning`. It is a SaaS for product management that turns an idea into an MVP. **Idea stage, not built or launched**: the site says so plainly (home `#how` lead and closing "Stage: idea" line), offers early access by email only, and has no fake customers, metrics, pricing, login or signup. Built by Cam Toan Do (Cybersecurity Coordinator, Calgary). The domain stays kamllistos.com for now; GitHub org/repo names also keep the old name.
 Owner has no coding background: explain plainly, keep things simple, be honest.
 
 ## Stack (all free except domain + Proton)
 - Astro static site → Cloudflare Workers static assets (`wrangler.jsonc`), deploys on push to `main`.
-- Domains: **kamllistos.com** = this site (the business). **camtoan.me** = owner's personal site, hosted on GitHub Pages from camtoan-do/website (not this Worker); also keeps email + status page.
+- Domains: **kaiyori.dev** = this site (the business); **kamllistos.com** = the old address, kept renewed and redirecting here. **camtoan.me** = owner's personal site, hosted on GitHub Pages from camtoan-do/website (not this Worker); also keeps email + status page.
 - Public read-only REST API on `/api/*` (`worker/index.ts`, GET only): `/api`, `/api/health`, `/api/changelog`. Spec `public/openapi.json`; Postman collection `public/postman/` (run hourly via Newman in live checks).
 - DNS: Cloudflare. camtoan.me registered at Namecheap (nameservers seamus/tegan, auto-renew on, expires 2027-07-08); kamllistos.com registered at Cloudflare.
 - Email: Proton Mail, official@camtoan.me. MX/SPF/DKIM(3 CNAMEs)/DMARC must stay **DNS only** in Cloudflare.

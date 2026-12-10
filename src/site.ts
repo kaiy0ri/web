@@ -1,10 +1,13 @@
 // ✏️ Edit this file to change what your website says.
+// The one place the site address is written. astro.config.mjs, the worker and the page templates read it.
+export const SITE_URL = "https://kaiyori.dev";
+
 export const site = {
   name: "Cam Toan Do",
   headline: "Idea to MVP.\nEven better.",
   email: "official@camtoan.me",
 
-  // The SaaS brand (idea stage, not built or launched). The site stays on kamllistos.com for now.
+  // The SaaS brand (idea stage, not built or launched). The site is published on kaiyori.dev.
   brand: {
     name: "Kaiyori",
     pronounce: "kai-YO-ri",
