@@ -7,7 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check:build": "node scripts/check-build.mjs",
-    "test": "node --test worker/",
+    "test": "node --test \"worker/*.test.ts\"",
     "check:live": "node scripts/check-live.mjs"
   },
   "dependencies": {
