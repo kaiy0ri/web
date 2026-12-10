@@ -2,6 +2,7 @@
 // Everything else on kaiyori.dev is served as static files.
 // Read-only by design: GET/HEAD/OPTIONS only, no user data, no secrets, strict input validation.
 import { SITE_URL } from "../src/site";
+import { redirectOldDomain } from "./redirect";
 
 interface Env {
   ASSETS: { fetch(req: Request | string): Promise<Response> };
@@ -73,6 +74,12 @@ async function route(req: Request, env: Env): Promise<Response> {
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
+    // Old domain first, for every path and method, API included.
+    const moved = redirectOldDomain(req, SITE);
+    if (moved) return moved;
+    // The Worker runs for every request (wrangler.jsonc run_worker_first), so hand non-API paths back to the static assets.
+    const { pathname } = new URL(req.url);
+    if (pathname !== "/api" && !pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: HEADERS });
     if (req.method !== "GET" && req.method !== "HEAD") {
       return error(405, "method_not_allowed", "This API is read-only.", { Allow: "GET, HEAD, OPTIONS" });
