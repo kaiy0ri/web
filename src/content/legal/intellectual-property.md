@@ -8,7 +8,7 @@ updated: 2026-11-24
 
 ## What's mine
 
-Unless stated otherwise, the text, design, documentation and code on kamllistos.com are © Cam Toan Do. "Kaiyori" is the name the site is published under.
+Unless stated otherwise, the text, design, documentation and code on kaiyori.dev are © Cam Toan Do. "Kaiyori" is the name the site is published under.
 
 ## What you may do
 

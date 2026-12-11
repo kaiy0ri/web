@@ -1,10 +1,10 @@
 // Checks the live site from the outside, like a visitor would.
-// Usage: node scripts/check-live.mjs [https://kamllistos.com]
+// Usage: node scripts/check-live.mjs [https://kaiyori.dev]
 import { connect } from "node:tls";
 import { resolveMx, resolveTxt, resolveCname, resolveNs, resolve4, Resolver } from "node:dns/promises";
 import { appendFileSync } from "node:fs";
 
-const BASE = process.argv[2] ?? "https://kamllistos.com";
+const BASE = process.argv[2] ?? "https://kaiyori.dev";
 const host = new URL(BASE).hostname;
 const results = [];
 
@@ -95,7 +95,7 @@ await check("TLS certificate valid for 14+ days", () =>
 
 // camtoan.me is the owner's personal site (GitHub Pages), and keeps the email + status page.
 const PERSONAL = "camtoan.me";
-if (host === "kamllistos.com") {
+if (host === "kaiyori.dev") {
   await check("camtoan.me personal site is up", async () => {
     const res = await get(`https://${PERSONAL}/`);
     if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
