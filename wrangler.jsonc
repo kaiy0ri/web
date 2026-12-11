@@ -15,7 +15,8 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api", "/api/*"]
+    // true: the old-domain redirect must see every path, not only /api/*. Non-API paths are passed to the assets in worker/index.ts.
+    "run_worker_first": true
   },
   // Required by `wrangler preview`, which Workers Builds runs on non-production (PR) branches.
   "previews": {}

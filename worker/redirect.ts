@@ -1,0 +1,11 @@
+// Old domain -> new domain. Pure function so it can be unit-tested without a Worker runtime.
+const OLD_HOSTS = new Set(["kamllistos.com", "www.kamllistos.com"]);
+
+// Returns a redirect to the same path and query on `target`, or null when the host is not an old one.
+// GET/HEAD get 301. Other methods get 308 so API clients keep the method and body.
+export function redirectOldDomain(req: Request, target: string): Response | null {
+  const url = new URL(req.url);
+  if (!OLD_HOSTS.has(url.hostname.toLowerCase())) return null;
+  const status = req.method === "GET" || req.method === "HEAD" ? 301 : 308;
+  return Response.redirect(`${target}${url.pathname}${url.search}`, status);
+}
