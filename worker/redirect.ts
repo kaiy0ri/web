@@ -1,5 +1,5 @@
-// Old domain -> new domain. Pure function so it can be unit-tested without a Worker runtime.
-const OLD_HOSTS = new Set(["kamllistos.com", "www.kamllistos.com"]);
+// Old domain, and www of the new one -> new domain. Pure function so it can be unit-tested without a Worker runtime.
+const OLD_HOSTS = new Set(["kamllistos.com", "www.kamllistos.com", "www.kaiyori.dev"]);
 
 // Returns a redirect to the same path and query on `target`, or null when the host is not an old one.
 // GET/HEAD get 301. Other methods get 308 so API clients keep the method and body.
