@@ -1,7 +1,7 @@
 // Run: npm test  (node:test, no extra dependencies)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { redirectOldDomain } from "./redirect.ts";
+import { redirectInsecure, redirectOldDomain } from "./redirect.ts";
 
 const TARGET = "https://kaiyori.dev";
 const go = (url: string, method = "GET") => redirectOldDomain(new Request(url, { method }), TARGET);
@@ -50,4 +50,15 @@ test("www.kaiyori.dev redirects to the apex", () => {
   const res = go("https://www.kaiyori.dev/security?x=1");
   assert.equal(res?.status, 301);
   assert.equal(res?.headers.get("location"), "https://kaiyori.dev/security?x=1");
+});
+
+test("http is upgraded to https, path and query kept", () => {
+  const res = redirectInsecure(new Request("http://kaiyori.dev/a/b?x=1"));
+  assert.equal(res?.status, 301);
+  assert.equal(res?.headers.get("location"), "https://kaiyori.dev/a/b?x=1");
+});
+
+test("http POST gets 308; https is left alone", () => {
+  assert.equal(redirectInsecure(new Request("http://kaiyori.dev/api", { method: "POST" }))?.status, 308);
+  assert.equal(redirectInsecure(new Request("https://kaiyori.dev/")), null);
 });
