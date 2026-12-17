@@ -6,8 +6,9 @@
   // camtoan.me is not here: it's the personal site, hosted on GitHub Pages (camtoan-do/website).
   "routes": [
     { "pattern": "kamllistos.com", "custom_domain": true },
-    // New main domain. www.kaiyori.dev is NOT added yet: a proxied www record already exists in that zone and can make this step fail.
-    { "pattern": "kaiyori.dev", "custom_domain": true }
+    // Main domain. www is routed here too so Cloudflare creates its DNS record; the Worker 301s it to the apex (worker/redirect.ts).
+    { "pattern": "kaiyori.dev", "custom_domain": true },
+    { "pattern": "www.kaiyori.dev", "custom_domain": true }
   ],
   "compatibility_date": "2026-10-13",
   "main": "./worker/index.ts",

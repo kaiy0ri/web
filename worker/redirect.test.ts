@@ -42,7 +42,12 @@ test("host match is case-insensitive", () => {
 
 test("new domain and look-alike hosts are not redirected", () => {
   assert.equal(go("https://kaiyori.dev/"), null);
-  assert.equal(go("https://www.kaiyori.dev/"), null);
   assert.equal(go("https://evilkamllistos.com/"), null);
   assert.equal(go("https://kamllistos.com.evil.test/"), null);
+});
+
+test("www.kaiyori.dev redirects to the apex", () => {
+  const res = go("https://www.kaiyori.dev/security?x=1");
+  assert.equal(res?.status, 301);
+  assert.equal(res?.headers.get("location"), "https://kaiyori.dev/security?x=1");
 });
