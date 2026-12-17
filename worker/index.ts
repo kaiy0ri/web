@@ -2,7 +2,7 @@
 // Everything else on kaiyori.dev is served as static files.
 // Read-only by design: GET/HEAD/OPTIONS only, no user data, no secrets, strict input validation.
 import { SITE_URL } from "../src/site";
-import { redirectOldDomain } from "./redirect";
+import { redirectInsecure, redirectOldDomain } from "./redirect";
 
 interface Env {
   ASSETS: { fetch(req: Request | string): Promise<Response> };
@@ -77,6 +77,8 @@ export default {
     // Old domain first, for every path and method, API included.
     const moved = redirectOldDomain(req, SITE);
     if (moved) return moved;
+    const secured = redirectInsecure(req);
+    if (secured) return secured;
     // The Worker runs for every request (wrangler.jsonc run_worker_first), so hand non-API paths back to the static assets.
     const { pathname } = new URL(req.url);
     if (pathname !== "/api" && !pathname.startsWith("/api/")) return env.ASSETS.fetch(req);

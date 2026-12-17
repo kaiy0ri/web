@@ -9,3 +9,12 @@ export function redirectOldDomain(req: Request, target: string): Response | null
   const status = req.method === "GET" || req.method === "HEAD" ? 301 : 308;
   return Response.redirect(`${target}${url.pathname}${url.search}`, status);
 }
+
+// Plain-HTTP request -> same URL over HTTPS (Cloudflare "Always Use HTTPS" is not enabled on the zone). Null when already HTTPS.
+export function redirectInsecure(req: Request): Response | null {
+  const url = new URL(req.url);
+  if (url.protocol !== "http:") return null;
+  url.protocol = "https:";
+  const status = req.method === "GET" || req.method === "HEAD" ? 301 : 308;
+  return Response.redirect(url.toString(), status);
+}
